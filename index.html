@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫藏 · Mewseum — 技术支持与帮助</title>
+  <meta name="description" content="猫藏 · Mewseum 官方技术支持页面。毛毡纸艺微型记忆博物馆，日常手账、旅行足迹地图、印章收藏与时光陈列。" />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f6f0e4;
+      --card: #fbf7ef;
+      --ink: #382c22;
+      --muted: #766556;
+      --accent: #365c49;
+      --accent-soft: #e7efe9;
+      --border: #e4d8c3;
+      --gold: #b88b4a;
+      --shadow: 0 12px 32px rgba(68, 50, 32, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(155, 130, 98, 0.07) 1px, transparent 1px),
+        radial-gradient(rgba(155, 130, 98, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      color: var(--ink);
+      line-height: 1.75;
+      padding: 40px 20px 64px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      background: var(--card);
+      border: 1.5px dashed var(--border);
+      border-radius: 28px;
+      padding: 40px 28px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(56, 44, 34, 0.16);
+      margin-bottom: 18px;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fffdf9;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-secondary {
+      background: #f1e7d5;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .faq-item:first-of-type {
+      padding-top: 4px;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: var(--accent-soft);
+      border: 1px dashed #b9cfc2;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 8px;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(54, 92, 73, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <img class="app-icon" src="./app-icon.png" alt="猫藏 · Mewseum App Icon" />
+      <h1>猫藏 · Mewseum</h1>
+      <p class="subtitle">官方技术支持与使用帮助 · Official Support</p>
+      <div class="pill-row">
+        <a class="btn btn-primary" href="mailto:asterdong0409@163.com?subject=%E7%8C%AB%E8%97%8F%20Mewseum%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88">联系技术支持</a>
+        <a class="btn btn-secondary" href="./privacy.html">查看隐私政策</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>关于猫藏</h2>
+      <p>
+        「猫藏 · Mewseum」是一款以毛毡与纸艺为灵感的个人手账与旅行记忆馆应用。你可以在这里记录日常与旅行手账、点亮刺绣足迹地图、封存时空漂流瓶、制作专属印章与贴纸，并将生活中的温柔瞬间装裱陈列。
+      </p>
+      <p style="color: var(--muted); font-size: 14px;">
+        Mewseum is a handcrafted felt-and-paper journaling &amp; travel memory museum app for iOS. All journals, photos, stamps, footprints, and collections stay privately on your device.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>常见问题 / FAQ</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">1. 我的手账、照片和足迹数据保存在哪里？</div>
+        <div class="faq-a">
+          全部保存在你本机的本地存储空间内。「猫藏」无需注册登录，也不会将你的手账内容、照片或位置信息上传至任何第三方服务器。卸载应用前请注意备份重要照片。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">2. 为什么会请求相册、相机或定位权限？</div>
+        <div class="faq-a">
+          相册与相机权限仅在你主动插入照片、自制印章/贴纸或封藏相框瞬间时使用；定位权限完全可选，仅用于在足迹地图打卡城市或开启到达式时空漂流瓶。你可以随时在 iOS「设置 → 隐私与安全性」中更改授权。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">3. 如何制作自己的专属印章或贴纸？</div>
+        <div class="faq-a">
+          进入「印章收藏」或「素材工坊」，选择照片即可智能抠图生成专属印章与贴纸，并支持自由调整印泥颜色、材质与边缘细节。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">4. 遇到闪退、显示异常或有功能建议怎么办？</div>
+        <div class="faq-a">
+          欢迎随时发邮件联系我们。邮件中如能附上你的设备型号、iOS 系统版本以及问题发生时的简单描述或截图，我们将更快为你排查解决。
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>联系我们 / Contact Us</h2>
+      <p>如果你在使用「猫藏 · Mewseum」过程中遇到任何问题，或有任何建议与合作意向，请通过以下方式联系我们，我们通常会在 1–3 个工作日内回复：</p>
+      <div class="contact-box">
+        <div><strong>技术支持邮箱：</strong><a href="mailto:asterdong0409@163.com">asterdong0409@163.com</a></div>
+        <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">
+          Developer: Yuhuan Xingyidi E-Commerce Firm · Support Email: asterdong0409@163.com
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 猫藏 · Mewseum · <a href="./privacy.html">隐私政策 (Privacy Policy)</a></p>
+    </footer>
+  </main>
+</body>
+</html>
