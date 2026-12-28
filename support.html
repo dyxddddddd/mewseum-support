@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>猫藏 · Mewseum — 使用指南与技术支持</title>
+  <meta name="description" content="猫藏 Mewseum 官方使用指南与技术支持：日常手账、城市足迹、时空漂流瓶、印章收藏、素材工坊、iPad 双页手绘、数据备份恢复与常见问题解答。">
+  <link rel="icon" type="image/png" href="./assets/app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Chrome -->
+  <header class="top-nav">
+    <a class="brand-pill" href="./" aria-label="猫藏技术支持首页">
+      <img src="./assets/app-icon.png" alt="猫藏图标">
+      <span class="brand-title">猫藏</span>
+      <span class="brand-sub">Mewseum</span>
+    </a>
+
+    <nav class="nav-center" aria-label="页面切换">
+      <a class="nav-tab is-current" href="./" aria-current="page">技术支持</a>
+      <a class="nav-tab" href="./privacy.html">隐私政策</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="sound-toggle" class="chrome-btn" aria-pressed="false">
+        <span class="hide-sm">翻页音 · 关</span>
+      </button>
+      <button type="button" id="mode-toggle" class="chrome-btn">
+        <span>全文平铺</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side Embroidery Thread Progress Rail -->
+  <aside class="story-rail" aria-label="章节进度">
+    <div class="rail-thread-track"></div>
+    <div class="rail-thread-fill"></div>
+  </aside>
+
+  <!-- Bottom Counter & Swipe Hint -->
+  <div class="scene-counter" aria-live="polite"><strong>01</strong> / 07</div>
+  <button type="button" class="swipe-cue" aria-label="前往下一幕">
+    <span>向下滑动翻开下一页</span>
+    <span class="swipe-chevron" aria-hidden="true">↓</span>
+  </button>
+
+  <!-- 7-Scene Interactive Report Deck -->
+  <main class="story-stage">
+
+    <!-- SCENE 1: HERO COVER -->
+    <section class="story-slide slide-linen is-active" id="welcome" data-label="欢迎来到猫藏" data-theme="light">
+      <div class="slide-inner">
+        <div class="hero-grid">
+          <div>
+            <div class="chapter-tag" data-anim="up" style="--d:0">
+              <span class="dot"></span>
+              <span>技术支持与使用指南</span>
+            </div>
+            <h1 class="slide-title" data-anim="mask" style="--d:1">
+              把细碎的好日子，<br>一针一线收进猫藏。
+            </h1>
+            <div class="stitch-rule" data-anim="rule" style="--d:2"></div>
+            <p class="slide-lead" data-anim="up" style="--d:3">
+              猫藏是一款为 iPhone 与 iPad 打造的羊毛毡刺绣风格个人手账应用。无需注册账号，所有手账、足迹、漂流瓶与自制素材都安心保存在你的本机里。下滑翻页，快速了解每个抽屉的用法、备份方式与常见问题的解答。
+            </p>
+            <div class="hero-actions" data-anim="up" style="--d:4">
+              <button type="button" class="cta-stitch" data-next>
+                <span>翻开使用手册</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <button type="button" class="cta-ghost" data-goto="5">
+                <span>直达常见问题</span>
+              </button>
+              <button type="button" class="cta-ghost" data-goto="6">
+                <span>联系开发者</span>
+              </button>
+            </div>
+            <div class="hero-meta-strip" data-anim="up" style="--d:5">
+              <span>支持 iOS 18 及 iPadOS 18 以上</span>
+              <span>本地离线优先 · 零账号打扰</span>
+              <span>支持完整备份与换机恢复</span>
+            </div>
+          </div>
+
+          <div class="hero-stage-art" data-anim="pop" style="--d:2">
+            <div class="hero-halo"></div>
+            <img class="hero-mascot float-slow" src="./assets/cat-yarn.webp" alt="抱着珊瑚色毛线球的猫藏羊毛毡小猫">
+            <img class="hero-prop-mini hero-prop-tl float-alt" src="./assets/felt-ginkgo.png" alt="" aria-hidden="true">
+            <img class="hero-prop-mini hero-prop-br float-slow" src="./assets/felt-camera.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: SIX CRAFT MODULES INTERACTIVE SHOWCASE -->
+    <section class="story-slide slide-sage" id="modules" data-label="六大核心工坊" data-theme="light">
+      <div class="slide-inner">
+        <div class="chapter-tag" data-anim="up" style="--d:0">
+          <span class="dot" style="background: var(--sage)"></span>
+          <span>六个毛毡抽屉里藏着什么</span>
+        </div>
+        <h2 class="slide-title" data-anim="mask" style="--d:1">点开任意一格，看看怎么玩得更顺手</h2>
+        <p class="slide-lead" data-anim="up" style="--d:2">首页的五个毛毡抽屉与顶部日常入口各自承担不同的记录场景，所有页面都支持随时继续编辑、换纸或导出高清图片。</p>
+
+        <div class="modules-layout">
+          <div class="module-pills-grid" data-anim="up" style="--d:3">
+            <button type="button" class="module-btn is-selected"
+              data-img="./assets/mini-book.png"
+              data-title="日常手账与时光答案之书"
+              data-desc="点首页第一格或下拉即可进入书架。轻点封面自动沿装订环翻开，日常本会优先打开今天的打卡页；下滑书架还能在月历印记里回看每天点亮的色彩，并翻开午夜蓝《时光答案之书》随机抽取今日灵感与主题。"
+              data-tips="长按书架上的手账本可更换毛毡/纸质封面或整本内页图案|左右拖动纸页支持实时卷曲翻页，点顶部页码可直接跳转指定页|可导出 1400 × 1960 高清手账长图分享或留存">
+              <img src="./assets/felt-cat-books.png" alt="">
+              <div>
+                <h3>日常手账</h3>
+                <p>真实翻页、习惯打卡、月历印记与答案之书</p>
+              </div>
+            </button>
+
+            <button type="button" class="module-btn"
+              data-img="./assets/felt-lighthouse.png"
+              data-title="城市足迹与想去清单"
+              data-desc="用「去打卡」记录到访过的城市与地标，全国毛毡地图会按省级区域点亮彩色刺绣。右上角放大镜可进入局部大地图，双指缩放或点击密集城市群自动展开长三角等区域；提前收藏的心愿可以放进「想去愿望墙」。"
+              data-tips="城市本与普通手账引用同一页，任意一处修改都会实时同步|仅加入「想去清单」不会点亮地图，抵达并打卡后才会点亮城市|点击城市彩色区块或图钉即可直接进入对应城市的明信片与地标页">
+              <img src="./assets/felt-lighthouse.png" alt="">
+              <div>
+                <h3>城市足迹</h3>
+                <p>全国刺绣地图、局部缩放、明信片与想去清单</p>
+              </div>
+            </button>
+
+            <button type="button" class="module-btn"
+              data-img="./assets/felt-sailboat.png"
+              data-title="时空漂流瓶"
+              data-desc="在城市足迹地图下方点「去河边」，在一条流动的刺绣微缩河景里写下一封给未来的信。你可以放入文字、照片或视频，选一枚火漆印章封存；等你离开并再次重返这座城市时，漂流瓶会自动亮起微光等待启封。"
+              data-tips="全国模式可一览全部漂流瓶，切换至单个城市后仅显示当地封存的信件|系统仅在本地根据定位判断是否离开并重返该城市，不上传行程记录|启封后的信件可以反复重读，也可以一键收入对应城市的旅行手账">
+              <img src="./assets/felt-sailboat.png" alt="">
+              <div>
+                <h3>时空漂流瓶</h3>
+                <p>封存图文与视频，下次重返同城时再次开启</p>
+              </div>
+            </button>
+
+            <button type="button" class="module-btn"
+              data-img="./assets/crest-moon.png"
+              data-title="印章收藏与自制印章"
+              data-desc="集中整理你解锁过的城市地标章、店铺纪念章与每日习惯章，无白底网格清爽排布。支持导入相册照片或输入文字自制专属印章，既可一键智能抠图，也提供手动涂抹抠图入口，自由调整墨色与纹理。"
+              data-tips="手动抠图时绿色笔刷表示保留区域，红色表示擦除，点「预览」可隐藏笔迹|照片印章支持保留原色或切换自选复古墨色|点开任意一枚印章，即可回溯所有盖过这枚章的历史手账页">
+              <img src="./assets/crest-moon.png" alt="">
+              <div>
+                <h3>印章收藏</h3>
+                <p>城市/习惯纪念章、文字与照片自制印章</p>
+              </div>
+            </button>
+
+            <button type="button" class="module-btn"
+              data-img="./assets/felt-typewriter.png"
+              data-title="素材工坊"
+              data-desc="收录刺绣布贴、和纸与毛毡胶带，也支持在「做贴纸」里从相册导入照片，在本机生成原图、羊毛毡、刺绣、拼布、毛线编织或毛绒六种材质，并自由开关手工缝线包边；自制胶带可随时更换整卷底布和纹理。"
+              data-tips="所有布料材质与边缘缝线均在设备本地实时生成，无需上传照片到服务器|在手账编辑器里打开放大镜可按名称搜索素材，长按可置顶常用素材|透明 PNG 贴纸会自动保留透明背景，普通照片可用设备内置 Vision 提取主体">
+              <img src="./assets/felt-typewriter.png" alt="">
+              <div>
+                <h3>素材工坊</h3>
+                <p>六种本机布料质感贴纸与可定制胶带</p>
+              </div>
+            </button>
+
+            <button type="button" class="module-btn"
+              data-img="./assets/felt-camera.png"
+              data-title="我的收藏"
+              data-desc="把舍不得散落在相册里的照片、实况动图、短视频或一段环境声音放进手工相框，写成一张温暖的「拾得卡」。随时回看当时的小故事，也能在写手账时直接把收藏的物件贴进今天的纸页。"
+              data-tips="支持为每件收藏挑选不同风格的相框与底纹，随时补充或改写文字记录|收藏中的视频、动图与环境音会在导出完整备份时一并打包保存|普通版支持至多 5 件个人收藏，示例收藏不占用名额">
+              <img src="./assets/felt-camera.png" alt="">
+              <div>
+                <h3>我的收藏</h3>
+                <p>装裱照片、动图与视频，随时贴入今日手账</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="felt-panel module-spotlight" data-anim="right" style="--d:4">
+            <div class="spotlight-art-wrap">
+              <img id="spotlight-img" src="./assets/mini-book.png" alt="日常手账与时光答案之书">
+            </div>
+            <div>
+              <h3 class="spotlight-title" id="spotlight-title">日常手账与时光答案之书</h3>
+              <p class="spotlight-desc" id="spotlight-desc">点首页第一格或下拉即可进入书架。轻点封面自动沿装订环翻开，日常本会优先打开今天的打卡页；下滑书架还能在月历印记里回看每天点亮的色彩，并翻开午夜蓝《时光答案之书》随机抽取今日灵感与主题。</p>
+              <div class="spotlight-tips" id="spotlight-tips">
+                <span>• 长按书架上的手账本可更换毛毡/纸质封面或整本内页图案</span>
+                <span>• 左右拖动纸页支持实时卷曲翻页，点顶部页码可直接跳转指定页</span>
+                <span>• 可导出 1400 × 1960 高清手账长图分享或留存</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: 4-STEP STITCHED QUICKSTART -->
+    <section class="story-slide slide-coastal" id="quickstart" data-label="新手快速上手" data-theme="light">
+      <div class="slide-inner">
+        <div class="chapter-tag" data-anim="up" style="--d:0">
+          <span class="dot" style="background: var(--coastal)"></span>
+          <span>四步完成你的第一本手账</span>
+        </div>
+        <h2 class="slide-title" data-anim="mask" style="--d:1">从翻开空白页到盖下第一枚印章</h2>
+        <p class="slide-lead" data-anim="up" style="--d:2">编辑页底部的工具坞支持左右滑动，照片、文字、贴纸、印章、胶带、内页、清单、图层、一键排版和手绘都能在指尖完成。</p>
+
+        <div class="steps-ribbon">
+          <article class="felt-panel step-card" data-anim="up" style="--d:2">
+            <span class="step-num">1</span>
+            <h3>写下第一页</h3>
+            <p>轻点手账封面翻开书页，点击底部「文字」放入文本框并切换喜欢的手写字体；点顶部日期栏可修改所属本子、心情、天气与记录日期。</p>
+            <div class="step-hint">小技巧：点击照片可切换复古相框，双指可自由缩放旋转。</div>
+          </article>
+
+          <article class="felt-panel step-card" data-anim="up" style="--d:3">
+            <span class="step-num">2</span>
+            <h3>拼贴、盖章与换纸</h3>
+            <p>打开贴纸、印章或胶带栏连续轻点即可连贴多件素材；点「内页」可一键更换「海岸线」「拾银杏」「晴天剪报」「纸上漫游」四套系列纸张。</p>
+            <div class="step-hint">小技巧：已写好的旧页面会稳稳保留各自原本的纸张图案。</div>
+          </article>
+
+          <article class="felt-panel step-card" data-anim="up" style="--d:4">
+            <span class="step-num">3</span>
+            <h3>今日习惯打卡</h3>
+            <p>在书架点击「今日打卡」，勾选完成的习惯会同步在今日手账上盖下彩色习惯章，自动点亮下方月历印记。想撤销时再点一次即可撤章。</p>
+            <div class="step-hint">小技巧：删除打卡清单不会误删已经盖好的习惯纪念章。</div>
+          </article>
+
+          <article class="felt-panel step-card" data-anim="up" style="--d:5">
+            <span class="step-num">4</span>
+            <h3>保护与定期备份</h3>
+            <p>前往首页右上角齿轮「设置」，可开启 Face ID / Touch ID 应用锁与后台隐私遮挡，也可自定义拟真翻页音效、触感反馈与每日写手账提醒。</p>
+            <div class="step-hint">小技巧：换机或卸载前务必先在设置里导出一份完整备份。</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: IPAD DUAL-SPREAD DESK -->
+    <section class="story-slide slide-honey" id="ipad" data-label="iPad 双页手账" data-theme="light">
+      <div class="slide-inner">
+        <div class="chapter-tag" data-anim="up" style="--d:0">
+          <span class="dot" style="background: var(--honey)"></span>
+          <span>为大屏重新排布的手账书桌</span>
+        </div>
+        <h2 class="slide-title" data-anim="mask" style="--d:1">在 iPad 上摊开整本双页手账</h2>
+        <div class="stitch-rule" data-anim="rule" style="--d:2"></div>
+
+        <div class="split-showcase">
+          <div class="book-stage" data-anim="pop" style="--d:3">
+            <img class="main-book float-slow" src="./assets/calendar-board.png" alt="猫藏浅原木鼠尾草格纹月历">
+            <img class="sticker-float sf-1 float-alt" src="./assets/felt-record.png" alt="" aria-hidden="true">
+            <img class="sticker-float sf-2 float-slow" src="./assets/felt-cat-nap.png" alt="" aria-hidden="true">
+          </div>
+
+          <div class="feature-ledger">
+            <div class="ledger-row" data-anim="right" style="--d:3">
+              <h3>横屏双页自由手绘与拼贴</h3>
+              <p>在 iPad 横屏打开手账本后，左右两页可以同时作画与拼贴。轻点纸面或点击上方「左页」「右页」即可切换素材落点，撤销与重做精准作用于当前页，未写入内容的预留页不会多占存储空间。</p>
+            </div>
+
+            <div class="ledger-row" data-anim="right" style="--d:4">
+              <h3>左右手都能顺手的可换侧工具栏</h3>
+              <p>按住竖栏顶部的六个圆点，可以把工具栏顺滑拖到屏幕左侧或右侧，猫藏会自动记住你的习惯位置。点底部箭头可一键收起工具栏，把整张大屏留给创作；宽屏下素材盘自动展开在书页外侧，互不遮挡。</p>
+            </div>
+
+            <div class="ledger-row" data-anim="right" style="--d:5">
+              <h3>单双页切换与无损画布缩放</h3>
+              <p>点击顶部纸张按钮可在单页精修与双页全景之间自由切换；支持双指捏合放大或放大镜定位细节，放大后双指拖动画布，点还原后即可继续滑动翻页。任何缩放或转屏都不会打乱已保存的排版坐标。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: BACKUP, MIGRATION & MEMBERSHIP -->
+    <section class="story-slide slide-linen" id="backup" data-label="备份与会员说明" data-theme="light">
+      <div class="slide-inner">
+        <div class="chapter-tag" data-anim="up" style="--d:0">
+          <span class="dot" style="background: var(--coral)"></span>
+          <span>数据迁移与权益边界</span>
+        </div>
+        <h2 class="slide-title" data-anim="mask" style="--d:1">关于本地备份与会员权益，我们写得明明白白</h2>
+        <p class="slide-lead" data-anim="up" style="--d:2">猫藏不依赖云端服务器，因此你的每一份手账备份都牢牢掌握在自己手中；会员与免费版的边界也完全透明，绝不会在到期后锁住或删除你已经写好的内容。</p>
+
+        <div class="two-col-ledger">
+          <article class="felt-panel ledger-card" data-anim="left" style="--d:3">
+            <div class="ledger-card-head">
+              <img src="./assets/felt-cat-books.png" alt="">
+              <h3>完整备份与跨设备迁移</h3>
+            </div>
+            <ul class="ledger-list">
+              <li><strong>如何导出备份：</strong>打开「设置 → 数据备份与恢复 → 导出完整备份」，系统会将手账文字、排版、图片、视频、动图、环境音与足迹打包为一个完整的备份文件，建议保存到「文件」App、iCloud 云盘或电脑中。</li>
+              <li><strong>如何恢复到新设备：</strong>在新 iPhone 或 iPad 安装猫藏后，进入同一入口选择「从备份恢复」。恢复会在你确认后替换目标设备的当前记录。</li>
+              <li><strong>空间清理说明：</strong>设置中的「清理缓存」仅清空地图预览缓存与内存图片缓存，<strong>绝不会删除</strong>你的任何手账、贴纸、印章或收藏原图。</li>
+              <li><strong>安全提醒：</strong>导出的完整备份文件未单独加密，请妥善存放在可信的个人存储位置。</li>
+            </ul>
+          </article>
+
+          <article class="felt-panel ledger-card" data-anim="right" style="--d:4">
+            <div class="ledger-card-head">
+              <img src="./assets/crest-garden.png" alt="">
+              <h3>普通版与会员权益说明</h3>
+            </div>
+            <ul class="ledger-list">
+              <li><strong>普通版免费可用：</strong>全部内置手账本、系列纸张、内置贴纸/胶带/印章、手动抠图预览、每日习惯打卡、足迹地图与答案之书均可长期使用；全库支持最多 3 只时空漂流瓶与 5 件个人收藏（内置示例不占名额）。</li>
+              <li><strong>会员进阶能力：</strong>支持设备端自动主体抠图、保存自制毛毡/刺绣贴纸、自制印章与定制胶带、不限数量的漂流瓶与个人收藏，以及到访城市后的会员专属版地标印章。</li>
+              <li><strong>到期永不删档：</strong>会员到期后，<strong>不会删除或隐藏</strong>你已经保存的任意手账、贴纸、印章、漂流瓶或收藏，你依然可以随时打开、回看和继续编辑。</li>
+              <li><strong>恢复购买与续费管理：</strong>正式版本所有订阅与买断均通过 Apple App Store 处理，可随时在 iPhone「设置 → Apple 账户 → 订阅」中管理或取消。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: INTERACTIVE FAQ ACCORDION -->
+    <section class="story-slide slide-rose" id="faq" data-label="常见问题解答" data-theme="light">
+      <div class="slide-inner">
+        <div class="chapter-tag" data-anim="up" style="--d:0">
+          <span class="dot" style="background: var(--plum)"></span>
+          <span>高频疑问一次说清</span>
+        </div>
+        <h2 class="slide-title" data-anim="mask" style="--d:1">常见问题 FAQ</h2>
+        <p class="slide-lead" data-anim="up" style="--d:2">轻点任意一条问题展开详细解答；如果这里还没覆盖到你遇到的情况，欢迎翻到最后一页直接给我们写信。</p>
+
+        <div class="faq-grid" data-anim="up" style="--d:3">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>卸载应用后，之前写的手账还能找回吗？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>猫藏采用纯本地沙盒存储，没有云端账号与服务器同步。直接卸载应用会被 iOS 系统一并清除本地沙盒数据。因此卸载、刷机或换手机前，请务必先前往「设置 → 数据备份与恢复」导出完整备份并妥善保存。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>为什么在足迹里加了「想去」，地图却没有点亮？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>「想去清单」用于收藏未来的旅行心愿，不会点亮全国刺绣地图。等你真正抵达这座城市并点击「抵达打卡」或完成城市地标打卡盖章后，对应的省级区域和城市图钉就会立刻点亮，并自动生成城市旅行手账。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>时空漂流瓶封存后，什么时候才能打开？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>时空漂流瓶的设计初衷是「写给下次重逢的自己」。封存后，猫藏会在你授权定位的前提下，于设备本地判断你是否已离开该城市并在未来再次回到同一座城市；重返时瓶身会泛起金色微光，点击即可启封阅读并收入旅行手账。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>自制贴纸或印章时，自动抠图边缘不满意怎么办？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>除了设备内置的 Apple Vision 自动主体抠图，猫藏还专门提供了「手动抠图」入口：使用绿色画笔涂抹需要保留的部分，红色画笔擦除多余背景，随时点击「预览」即可隐藏笔迹查看干净的最终效果。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>iPhone 和 iPad 之间怎么同步手账？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>为了坚持离线隐私与零服务器存储，iPhone 与 iPad 目前各自独立保存在本机。如果需要将一台设备上的手账完整迁移到另一台设备，只需导出完整备份到 iCloud 云盘，再在目标设备的「数据备份与恢复」中导入即可。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>开启应用锁后，猫藏会保存我的面容或密码吗？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>完全不会。应用锁直接调用苹果系统的 Face ID、Touch ID 或设备锁屏密码验证，猫藏只接收系统返回的「通过/取消」结果，绝不读取、接触或保存任何生物识别与密码信息。如果忘记密码，请通过系统设备密码找回。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>觉得翻页动画或拟音太多，可以关掉吗？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>可以。在「设置 → 声音与触感」里可以独立调节交互音量、关闭音效或调整三档触感力度（音效同时遵守手机静音拨片）。此外，在设置或系统辅助功能中开启「减弱动态效果」后，翻页与抽屉会自动切换为干脆利落的轻动画模式。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>如何把某一页手账导出为图片发给朋友？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>打开任意一页已保存的手账，点击页面顶部的书名菜单，选择「导出图片」即可生成 1400 × 1960 的高清完整页面图片。导出前建议先确认页面上是否包含不愿公开的详细地点或私人信息。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: CONTACT LETTER & FOOTER -->
+    <section class="story-slide slide-midnight" id="contact" data-label="联系猫藏" data-theme="dark">
+      <div class="slide-inner">
+        <div class="chapter-tag" data-anim="up" style="--d:0">
+          <span class="dot"></span>
+          <span>写一张便签给猫藏工坊</span>
+        </div>
+        <h2 class="slide-title" data-anim="mask" style="--d:1">还有没解决的问题？直接给我们发信</h2>
+        <div class="stitch-rule" data-anim="rule" style="--d:2"></div>
+
+        <div class="felt-panel letter-wrap" data-anim="up" style="--d:3">
+          <div>
+            <p class="slide-lead">
+              无论是遇到闪退、排版异常、备份恢复疑问，还是希望增加某种贴纸材质与城市印章，每一封邮件都会由开发者亲自阅读并尽快回复。选一个主题，可以直接带入邮件模板：
+            </p>
+
+            <div class="topic-row" role="group" aria-label="选择反馈主题">
+              <button type="button" class="topic-chip is-selected"
+                data-subject="使用问题与故障排查"
+                data-body="设备型号（例如 iPhone 16 Pro / iPad Air）：&#10;iOS / iPadOS 版本：&#10;猫藏版本号：&#10;遇到的问题与操作步骤：&#10;">问题排查</button>
+              <button type="button" class="topic-chip"
+                data-subject="新功能与素材建议"
+                data-body="希望新增的功能、印章城市或贴纸风格：&#10;使用场景说明：&#10;">功能与素材建议</button>
+              <button type="button" class="topic-chip"
+                data-subject="备份恢复与迁移协助"
+                data-body="旧设备与新设备型号：&#10;备份导出日期：&#10;遇到的具体提示：&#10;">备份迁移协助</button>
+              <button type="button" class="topic-chip"
+                data-subject="隐私与合规咨询"
+                data-body="关于隐私政策或数据权限的咨询内容：&#10;">隐私咨询</button>
+            </div>
+
+            <div class="email-box">
+              <span>asterdong0409@163.com</span>
+              <button type="button" class="cta-ghost" style="padding: 6px 14px; font-size: 12.5px;" data-copy-email>复制邮箱</button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a id="mailto-btn" class="cta-stitch is-gold"
+                href="mailto:asterdong0409@163.com?subject=%E7%8C%AB%E8%97%8F%20%C2%B7%20%E4%BD%BF%E7%94%A8%E9%97%AE%E9%A2%98%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5&body=%E8%AE%BE%E5%A4%87%E5%9E%8B%E5%8F%B7%EF%BC%9A%0AiOS%20%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%9A%0A">
+                打开邮件应用写信
+              </a>
+              <a class="cta-ghost" href="./privacy.html">阅读完整隐私政策</a>
+              <button type="button" class="cta-ghost" data-goto="0">回到第一幕</button>
+            </div>
+
+            <p class="letter-meta">
+              通常回复时间：1–3 个工作日 · 适用平台：iOS 18+ / iPadOS 18+<br>
+              Developer: Yuhuan Xingyidi E-Commerce Firm · Support Email: asterdong0409@163.com<br>
+              © 2026 猫藏 · Mewseum. 愿你的每一页日常都被温柔珍藏。
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+            <img class="float-slow" src="./assets/answer-book.png" alt="猫藏午夜蓝羊毛毡答案之书" style="width: min(300px, 86%); filter: var(--shadow-prop);">
+            <span style="font-family: var(--font-display); font-size: 13px; color: var(--gold); letter-spacing: 0.08em;">猫藏工坊 · 随时欢迎来信</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="copy-toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
